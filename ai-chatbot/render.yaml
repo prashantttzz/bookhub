@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: bookstore-chatbot
+    runtime: docker
+    plan: free
+    envVars:
+      - key: SUPABASE_URL
+        value: https://loqtbypjjasdxtpjrhfe.supabase.co
+      - key: SUPABASE_KEY
+        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxvcXRieXBqamFzZHh0cGpyaGZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDI2NTM5NzgsImV4cCI6MjA1ODIyOTk3OH0.Lqv71utg2DPvepa2_llNxNpF0o9uUvkqGp9hhQsA7D0
+    healthCheckPath: /health
+    autoDeploy: true
+    disk:
+      name: model_storage
+      mountPath: /app/models
+      sizeGB: 5  
